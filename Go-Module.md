@@ -66,6 +66,7 @@ go mod init
 ```
 在4个仓库里执行
 ```bash
+整理依赖包
 go mod tidy
 会输出提示
 go: finding github.com/gogo/protobuf/proto latest
@@ -76,5 +77,10 @@ go: finding github.com/luyaops/fw/common/log latest
 go: finding github.com/luyaops/fw/common/config latest
 go: finding google.golang.org/grpc v1.21.0
 ...
-
 ```
+如果想缓存到vendor目录
+```
+go mod vendor
+```
+第一次执行依赖包会比较多。所以用时比较长。实在等不起断掉过一会再执行。
+或者手工按照自己需要的包去一个一个的go get -u xxxx/xxx，modules模式下go get也是用proxy的
