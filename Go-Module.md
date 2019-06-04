@@ -1,0 +1,30 @@
+## 在项目中使用 Go Module
+从1.11开始支持go modules机制。这个机制起到了项目的版本控制目的。并且会在1.13开始默认开启。
+
+
+### 目前的版本是需要手工开启go modules。
+修改/etc/profile，开启go modules和GOPOXY（速度很快，不用纠结包的下载）：
+
+```bash
+export GOPATH=/home/adrootrr/opt/go                
+export GOROOT=/usr/local/go
+export GOTOOLS=$GOROOT/pkg/tool
+export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
+# Enable the go modules feature
+export GO111MODULE=on
+# Set the GOPROXY environment variable
+export GOPROXY=https://goproxy.io
+执行：
+source /etc/profile
+```
+## go mod命令 
+```bash
+download    download modules to local cache (下载依赖的module到本地cache))
+edit        edit go.mod from tools or scripts (编辑go.mod文件)
+graph       print module requirement graph (打印模块依赖图))
+init        initialize new module in current directory (再当前文件夹下初始化一个新的module, 创建go.mod文件))
+tidy        add missing and remove unused modules (增加丢失的module，去掉未用的module)
+vendor      make vendored copy of dependencies (将依赖复制到vendor下)
+verify      verify dependencies have expected content (校验依赖)
+why         explain why packages or modules are needed (解释为什么需要依赖)
+```
