@@ -87,4 +87,102 @@ go mod vendor
 go get 的时候在你的项目下执行。有生成go.mod的那个目录。modules模式下go get也是根据go env使用proxy的。  
 
 还有一种简单的方法。用goland ide的提示。
-![](https://github.com/luyaops/vendor/blob/master/img/gm2.png)
+![](https://github.com/luyaops/vendor/blob/master/img/gm2.png)  
+
+**选择sync packages from xxxx。。。**  
+**哪里缺包点哪里~~！我的经验是：如果耗时过长就中断重新来一次**  
+
+然后你会发现一开始go.mod文件把依赖都记录下来了,后面是indirect的代表间接引用的。并且会生成一个go.sum记录每个依赖库的版本和哈希值  
+```
+module github.com/luyaops/api-gateway
+
+go 1.12
+
+require (
+	github.com/coreos/bbolt v1.3.2 // indirect
+	github.com/coreos/etcd v3.3.13+incompatible // indirect
+	github.com/coreos/go-semver v0.3.0 // indirect
+	github.com/coreos/go-systemd v0.0.0-20190321100706-95778dfbb74e // indirect
+	github.com/coreos/pkg v0.0.0-20180928190104-399ea9e2e55f // indirect
+	github.com/dgrijalva/jwt-go v3.2.0+incompatible // indirect
+	github.com/gogo/protobuf v1.2.1
+	github.com/golang/groupcache v0.0.0-20190129154638-5b532d6fd5ef // indirect
+	github.com/google/btree v1.0.0 // indirect
+	github.com/gorilla/websocket v1.4.0 // indirect
+	github.com/grpc-ecosystem/go-grpc-middleware v1.0.0 // indirect
+	github.com/grpc-ecosystem/go-grpc-prometheus v1.2.0 // indirect
+	github.com/grpc-ecosystem/grpc-gateway v1.9.0 // indirect
+	github.com/jonboulle/clockwork v0.1.0 // indirect
+	github.com/json-iterator/go v1.1.6 // indirect
+	github.com/luyaops/example v0.0.0-20190528060856-149ebc37a966
+	github.com/luyaops/fw v0.0.0-20190528065857-928999e37638
+	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+	github.com/modern-go/reflect2 v1.0.1 // indirect
+	github.com/prometheus/client_golang v0.9.3 // indirect
+	github.com/soheilhy/cmux v0.1.4 // indirect
+	github.com/tmc/grpc-websocket-proxy v0.0.0-20190109142713-0ad062ec5ee5 // indirect
+	github.com/xiang90/probing v0.0.0-20190116061207-43a291ad63a2 // indirect
+	go.etcd.io/bbolt v1.3.2 // indirect
+	go.etcd.io/etcd v3.3.13+incompatible
+	go.uber.org/atomic v1.4.0 // indirect
+	go.uber.org/multierr v1.1.0 // indirect
+	go.uber.org/zap v1.10.0 // indirect
+	golang.org/x/time v0.0.0-20190308202827-9d24e82272b4 // indirect
+	google.golang.org/grpc v1.21.0
+)
+```
+### 依赖用本地包
+
+看到上面有个问题。依赖里面有两条本地包。如果不用本地那需要在github上有修改然后再拉取。  
+```
+	github.com/luyaops/example v0.0.0-20190528060856-149ebc37a966
+	github.com/luyaops/fw v0.0.0-20190528065857-928999e37638
+```
+所以咱们修改go.mod,用它的replace，在go.mod中添加  
+```
+replace (
+	github.com/luyaops/example => /home/adrootrr/GoProjects/luyaops/example
+	github.com/luyaops/fw => /home/adrootrr/GoProjects/luyaops/fw
+)
+```
+然后go.mod突然自己就变了。吓我一跳。不过好似没有问题。它自己检查的
+```
+module github.com/luyaops/api-gateway
+
+go 1.12
+
+require (
+	github.com/gogo/protobuf v1.2.1
+	github.com/luyaops/example v0.0.0-20190528060856-149ebc37a966
+	github.com/luyaops/fw v0.0.0-20190528065857-928999e37638
+	go.etcd.io/etcd v3.3.13+incompatible
+	google.golang.org/appengine v1.4.0 // indirect
+	google.golang.org/grpc v1.21.0
+)
+
+replace (
+	github.com/luyaops/example => /home/adrootrr/GoProjects/luyaops/example
+	github.com/luyaops/fw => /home/adrootrr/GoProjects/luyaops/fw
+)
+
+```
+### 最后一个问题
+![](https://github.com/luyaops/vendor/blob/master/img/gm3.png)
+
+这个是依赖第三方的proto文件。当时应该在用gopath的时候他是在src下生成了。目前gomodule没有src。  
+但是咱们有fw(脚手架）.里面有第三方的包。改一下import
+```
+import "luyaops/fw/third_party/google/api/annotations.proto";
+```
+运行一下  
+api-gateway:
+```
+
+{"level":"info","time":"2019-06-04T07:57:05.974-0700","caller":"/home/adrootrr/GoProjects/luyaops/api-gateway/cmd/main.go:11","msg":"API gateway start"}
+{"level":"info","time":"2019-06-04T07:57:05.996-0700","caller":"/home/adrootrr/GoProjects/luyaops/api-gateway/loader/load.go:42","msg":"Registration information loaded successfully"}
+{"level":"info","time":"2019-06-04T07:57:05.996-0700","caller":"/home/adrootrr/GoProjects/luyaops/api-gateway/server/forward.go:18","msg":"Listening on 0.0.0.0:8080"}
+```
+example:
+```
+{"level":"info","time":"2019-06-04T07:59:54.866-0700","caller":"/home/adrootrr/GoProjects/luyaops/fw/core/run.go:31","msg":"Listening on 0.0.0.0:50051"}
+```
