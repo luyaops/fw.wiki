@@ -28,3 +28,11 @@ vendor      make vendored copy of dependencies (将依赖复制到vendor下)
 verify      verify dependencies have expected content (校验依赖)
 why         explain why packages or modules are needed (解释为什么需要依赖)
 ```
+开始 go module后。gopath原来的src作用就没有了。go get下载的包都会在$GOPATH/pkg/mod/，install的二进制文件还是在$GOPATH/bin。
+现在自己的项目就可以脱离gopath了。
+## 下面我演示下本仓库的项目用go modules搭建起来
+不用go get来下代码了。因为在src里不会有了。直接clone luyaops的仓库
+```
+mkdir GoProjects
+cd GoProjects && mkdir luyaops
+```
