@@ -82,5 +82,9 @@ go: finding google.golang.org/grpc v1.21.0
 ```
 go mod vendor
 ```
-第一次执行依赖包会比较多。所以用时比较长。实在等不起断掉过一会再执行。
-或者手工按照自己需要的包去一个一个的go get -u xxxx/xxx，modules模式下go get也是用proxy的
+第一次执行依赖包会比较多。所以用时比较长。实在等不起断掉过一会再执行。  
+或者手工按照自己需要的包去一个一个的go get -u xxxx/xxx，个人感觉这样比较快，可能用go mod tidy他还有一些其他的操作什么的。  
+go get 的时候在你的项目下执行。有生成go.mod的那个目录。modules模式下go get也是根据go env使用proxy的。  
+
+还有一种简单的方法。用goland ide的提示。
+![](https://github.com/luyaops/vendor/blob/master/img/gm2.png)
