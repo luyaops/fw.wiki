@@ -49,3 +49,32 @@ git clone https://github.com/luyaops/cmdb.git
 
 Goland：file ==> settings==> Go
 ![](https://github.com/luyaops/vendor/blob/master/img/gm1.png)
+
+代理用https://goproxy.io.
+
+初始化：
+分别进入4个仓库中。执行
+```
+go mod init
+```
+生成以下文件。
+```
+./api-gateway/go.mod
+./fw/go.mod
+./example/go.mod
+./cmdb/go.mod
+```
+在4个仓库里执行
+```bash
+go mod tidy
+会输出提示
+go: finding github.com/gogo/protobuf/proto latest
+go: finding github.com/luyaops/fw/common/etcd latest
+go: finding github.com/luyaops/fw/core latest
+go: finding github.com/luyaops/fw/common/constants latest
+go: finding github.com/luyaops/fw/common/log latest
+go: finding github.com/luyaops/fw/common/config latest
+go: finding google.golang.org/grpc v1.21.0
+...
+
+```
