@@ -44,8 +44,8 @@ git clone https://github.com/luyaops/cmdb.git
 ```
 
 打开goland，据说目前ide支持gomodule的最好的就是goland
-![]
-(https://github.com/luyaops/vendor/blob/master/img/gm.png)
+
+![](https://github.com/luyaops/vendor/blob/master/img/gm.png)
 
 Goland：file ==> settings==> Go
 ![](https://note.youdao.com/yws/public/resource/1994b6b8963f8ea5df9b934fec5c182a/xmlnote/959CA74426DE45BBA7C69BEAD1D03F87/7423)
