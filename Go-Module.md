@@ -33,6 +33,18 @@ why         explain why packages or modules are needed (解释为什么需要依
 ## 下面我演示下本仓库的项目用go modules搭建起来
 不用go get来下代码了。因为在src里不会有了。直接clone luyaops的仓库
 ```
-mkdir GoProjects
-cd GoProjects && mkdir luyaops
+# 项目目录可以任意
+mkdir -p GoProjects/luyaops
+cd GoProjects/luyaops
+# 拉取远程代码：
+git clone https://github.com/luyaops/api-gateway.git
+git clone https://github.com/luyaops/example.git
+git clone https://github.com/luyaops/fw.git
+git clone https://github.com/luyaops/cmdb.git
 ```
+
+打开goland，据说目前ide支持gomodule的最好的就是goland
+(https://note.youdao.com/yws/public/resource/1994b6b8963f8ea5df9b934fec5c182a/xmlnote/D16B45CC4D524C6297CEEB4AD61C257B/7421)
+
+Goland：file ==> settings==> Go
+![](https://note.youdao.com/yws/public/resource/1994b6b8963f8ea5df9b934fec5c182a/xmlnote/959CA74426DE45BBA7C69BEAD1D03F87/7423)
