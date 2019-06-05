@@ -169,12 +169,9 @@ replace (
 ### 最后一个问题
 ![](https://github.com/luyaops/vendor/blob/master/img/gm3.png)
 
-这个是依赖第三方的proto文件。当时应该在用gopath的时候他是在src下生成了。目前gomodule没有src。  
-但是咱们有fw(脚手架）.里面有第三方的包。改一下import
-```
-import "luyaops/fw/third_party/google/api/annotations.proto";
-```
-运行一下  
+ide的这个提示不需要更新。但是需要更新makefile文件里的搜索路径来生成proto。  
+
+
 api-gateway:
 ```
 
